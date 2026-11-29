@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "MindPuck for Unreal",
+  "kind": "game",
+  "tagline": "Move the puck into the goal with your eyes, in Unreal Engine 5.8.",
+  "summary": "The eye-controlled air-hockey puzzle, ported to Unreal Engine 5.8. Your webcam's gaze, relayed by MindAttic.Webcam, moves the puck; the mouse stands in when no tracker is connected.",
+  "pitchTitle": "Your gaze is the controller",
+  "pitch": [
+    "A puck sits on an air-hockey table and your eyes move it onto the pad. **F1** (or **Tab**) steps through three schemes, and a label at the bottom of the screen always names the live one: Magnetic, Steer or Repulsor.",
+    "The rules are the same code as the original web game, ported to C++, so the pars match: for the reference seed the Unreal pars equal the web version's. Every level is won by a solver with an unsteady gaze in all three schemes before you see it.",
+    "Gaze arrives through the MindAttic.Webcam Unreal plugin, loaded straight from the sibling Webcam checkout. No camera, no problem: the mouse plays the game too."
+  ],
+  "audience": [
+    { "title": "Unreal developers curious about gaze input", "text": "A working plugin-based path from a browser webcam tracker into an Unreal game." },
+    { "title": "Players", "text": "An eye-steered puzzle with a par to beat on every level." },
+    { "title": "Cross-engine teams", "text": "Proof that one rules core can be ported between engines and stay numerically identical." }
+  ],
+  "features": [
+    { "title": "Three control schemes", "text": "Magnetic pulls the puck to your gaze, Steer moves it toward the edge you look at, Repulsor pushes it away." },
+    { "title": "Levels proven winnable", "text": "Each seeded level is beaten by the solver in every scheme before it reaches you; the solver's time is par." },
+    { "title": "Matching pars", "text": "The ported rules reproduce the web game's pars for the same seed, verified by automation tests." },
+    { "title": "Calibration that holds", "text": "Nine dots, a moving dot and three head-movement steps; gaze is mapped to the area the dots covered." },
+    { "title": "One-command run", "text": "`run.ps1` compiles the project and plays it in a 1600 by 900 window, or open the project and press Play." },
+    { "title": "Table built at play time", "text": "The game constructs the table when play starts, so there is no map to maintain." }
+  ],
+  "steps": [
+    { "title": "Clone side by side", "text": "Put this repo and MindAttic.Webcam next to each other; the gaze plugin loads from the Webcam checkout." },
+    { "title": "Start the tracker", "text": "Run the Webcam bridge and open its tracker page (skip to play with the mouse)." },
+    { "title": "Launch", "text": "Run `.\\run.ps1` or press Play in the Unreal Editor." },
+    { "title": "Calibrate and play", "text": "Press **C**, follow the dots, and steer the puck home." }
+  ],
+  "quickstart": {
+    "title": "Run it",
+    "text": "Unreal Engine 5.8 (set `UE_ROOT` if it is not in the default location), Node, a webcam and a browser.",
+    "lang": "powershell",
+    "code": "cd MindAttic.Webcam\nnpm run build\nnpm run bridge\n# open http://localhost:8787/tracker/ and allow the camera, then:\ncd ..\\MindPuck.Unreal\n.\\run.ps1"
+  },
+  "stack": ["Unreal Engine 5.8", "C++", "WebSocket gaze bridge"],
+  "ecosystem": {
+    "text": [
+      "MindPuck.Web is the original game; this port and the Unity port follow its rules exactly. All three get their gaze from MindAttic.Webcam, which ships the Unreal plugin this project loads."
+    ],
+    "related": [
+      { "name": "MindPuck.Web", "text": "The original web game" },
+      { "name": "MindAttic.Webcam", "text": "Gaze tracking library, bridge and Unreal plugin" },
+      { "name": "MindPuck.Unity", "text": "The Unity 6 port" }
+    ]
+  },
+  "status": {
+    "stage": "Frozen port",
+    "headline": "At parity with the web game",
+    "text": "The port matches the web version and its automation tests pass. It is frozen: no new features, just a playable Release build, while the family waits on its real-eye check.",
+    "milestone": "MindPuck real-eye verification, shared with MindPuck.Web, MindPuck.Unity and MindAttic.Webcam."
+  },
+  "callToAction": "Play MindPuck in Unreal"
+}
