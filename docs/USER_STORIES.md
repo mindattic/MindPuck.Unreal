@@ -30,7 +30,7 @@ _Nothing recorded yet._
 | MIN-T7 | 2026-11-25 | feature | wont-do | Replace MindPuck.Unreal run.ps1 (40 lines) with a wrapper over deploy-lib.ps1 Publish-Unreal plus a generated run.bat: Redeploy packages DebugGame and Shipping into R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}. Outcome: both packages exist and launch | duplicate of MAT-T292 (double-run filing by the planner, 2026-11-25) |
 | MIN-T8 | 2026-11-25 | feature | open | Replace MindPuck.Unreal run.ps1 (40 lines) with a wrapper over deploy-lib.ps1 Publish-Unreal plus a generated run.bat: Redeploy packages DebugGame and Shipping into R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}. Outcome: both packages exist and launch | — |
 | MIN-T9 | 2026-11-27 | feature | open | The Unreal port stays a faithful copy of the web rules, is playable from the run menu, and takes no new features | — |
-| MIN-T10 | 2026-11-27 | feature | open | DebugGame and Shipping packages on R:\MindAttic\Apps through the shared run menu | — |
+| MIN-T10 | 2026-11-27 | feature | open | DebugGame and Shipping packages install through the shared run menu | — |
 | MIN-T11 | 2026-11-27 | feature | open | The README says the port is frozen and where rule changes are made | — |
 | MIN-T12 | 2026-11-27 | docs | open | README and AGENTS.md: MindPuck.Unreal is frozen at the web core of MindPuck.Web commit 67e8725 (steer anchoring); rule changes land in MindPuck.Web first and are ported only on the owner's request; no new features here; fix the stale ..\MindPuck paths to ..\MindPuck.Web | — |
 | MIN-T13 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | be67918 |

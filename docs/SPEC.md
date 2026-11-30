@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games), frozen: superseded by MindPuck.Web, kept only as built.
 MindPuck.Unreal is a **frozen port**: MindPuck's rules ported to C++ for Unreal 5.8 on MindAttic.Webcam's Unreal gaze
 plugin, at parity with the web core of MindPuck.Web commit `67e8725` (pars match the web for seed 12345).
 MindPuck.Web is the canonical game and supersedes this port for any new rule or feature. The finished product is the
@@ -41,11 +42,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S1.1.4 Steer anchoring at web parity** — MIN-T5 — built. Evidence: `83853a4`.
 
 ### E2. Unreal port frozen — MIN-T9 — MS-1
-#### F2.1 Run-menu deploy — MIN-T10 — MS-1
+#### F2.1 Installed from the run menu — MIN-T10 — MS-1
 - **S2.1.1 MindPuck.Unreal on the run menu** — MIN-T8 — MS-1 (task)
   As the owner, I want `run.ps1` as a wrapper over `deploy-lib.ps1 Publish-Unreal` with a generated `run.bat`, so
   that Redeploy packages DebugGame and Shipping into `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` that launch.
-#### F2.2 Freeze notice — MIN-T11 — MS-1
+#### F2.2 Marked frozen for MindPuck.Web — MIN-T11 — MS-1
 - **S2.2.1 Unreal freeze notice** — MIN-T12 — MS-1 (task)
   As a future agent, I want the README (docs/overview.md) and AGENTS.md to say the port is frozen at `67e8725`, and
   stale `..\MindPuck` paths fixed to `..\MindPuck.Web`, so that no feature work starts here.
@@ -55,6 +56,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - One heavy Unreal build at a time on the machine.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): shipping: the shared run menu (MindAttic.Agency deploy-lib).
 - Uses: MindAttic.Webcam's Unreal plugin (`unreal/MindAtticEyeTracker`) over the bridge, the shared `deploy-lib.ps1`.
 - Superseded by: MindPuck.Web, the canonical version.
 
@@ -66,3 +68,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written: frozen port, superseded by MindPuck.Web | MAT-T382 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 0 requires added (0 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
