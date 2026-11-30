@@ -205,3 +205,7 @@ Three things the game layer does differently from the web's `main.ts`:
   always wins and takes exactly that mode's par time. The web demo uses a fixed seed.
 - `FPuckSim::AdvanceWith` is an addition to the port: `Advance` with a gaze point asked for before
   every step, which is the web's frame loop for the live bot.
+
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md); the current finish line is [RELEASE.md](RELEASE.md).

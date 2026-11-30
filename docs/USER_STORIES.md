@@ -33,3 +33,7 @@ _Nothing recorded yet._
 | MIN-T10 | 2026-11-27 | feature | open | DebugGame and Shipping packages on R:\MindAttic\Apps through the shared run menu | — |
 | MIN-T11 | 2026-11-27 | feature | open | The README says the port is frozen and where rule changes are made | — |
 | MIN-T12 | 2026-11-27 | docs | open | README and AGENTS.md: MindPuck.Unreal is frozen at the web core of MindPuck.Web commit 67e8725 (steer anchoring); rule changes land in MindPuck.Web first and are ported only on the owner's request; no new features here; fix the stale ..\MindPuck paths to ..\MindPuck.Web | — |
+| MIN-T13 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | be67918 |
+| MIN-T14 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| MIN-T15 | 2026-11-30 | feature | closed | MindPuck rules ported to C++ on the Unreal gaze plugin, all three schemes, pars matching the web | built: MIN-T2..T5 |
+| MIN-T16 | 2026-11-30 | feature | closed | Core rules, runtime table and gaze plugin, magnetic, steer and repulsor with steer anchoring | built: fb75787, 0b26917, eacb8f7, 83853a4 |
