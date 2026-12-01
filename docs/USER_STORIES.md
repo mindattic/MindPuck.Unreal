@@ -37,3 +37,4 @@ _Nothing recorded yet._
 | MIN-T14 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | MIN-T15 | 2026-11-30 | feature | closed | MindPuck rules ported to C++ on the Unreal gaze plugin, all three schemes, pars matching the web | built: MIN-T2..T5 |
 | MIN-T16 | 2026-11-30 | feature | closed | Core rules, runtime table and gaze plugin, magnetic, steer and repulsor with steer anchoring | built: fb75787, 0b26917, eacb8f7, 83853a4 |
+| MIN-T17 | 2026-12-01 | feature | open | Membrane of MIN-T9: the run-menu install (MIN-T10) and the freeze notice (MIN-T11) meet in one claim, the installed Shipping package is the port frozen at web 67e8725; prove it with one launch | — |
