@@ -18,7 +18,7 @@ repos whose target name can't match a dotted repo name. The engine is $env:UE_RO
 
 .EXAMPLE
   tools\package.ps1
-  tools\package.ps1 -Configuration DebugGame -Out R:\MindAttic\Apps\MindPuck.Unreal\Debug
+  tools\package.ps1 -Configuration DebugGame -Out <folder>
 #>
 
 $ErrorActionPreference = 'Stop'

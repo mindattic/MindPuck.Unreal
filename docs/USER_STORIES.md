@@ -42,3 +42,5 @@ _Nothing recorded yet._
 | MIN-T19 | 2026-12-03 | chore | closed | Commit regenerated USER_STORIES; Config/DefaultEngine.ini left uncommitted: the editor added an AndroidFileServer section carrying a SecurityToken (MAT-T541) | bc2abe2 |
 | MIN-T20 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | MIN-T21 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| MIN-T22 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| MIN-T23 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |

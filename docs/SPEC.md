@@ -19,7 +19,7 @@ port packaged from the shared run menu with a README that says it is frozen.
 ## 2. Scope boundary
 ### 2.1 In the product
 - The ported core, runtime-built table, gaze plugin with a mouse stand-in, and the three schemes, at parity.
-- DebugGame and Shipping packages on `R:\MindAttic\Apps\MindPuck.Unreal` through the run menu.
+- A Shipping package in `<Release folder>\MindPuck.Unreal` through the run menu (`/release`).
 ### 2.2 Never in the product
 - Any new feature, scheme or mode: rule changes land in MindPuck.Web first and are ported only on the owner's
   request (MP-LAW-3).
@@ -45,7 +45,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F2.1 Installed from the run menu — MIN-T10 — MS-1
 - **S2.1.1 MindPuck.Unreal on the run menu** — MIN-T8 — MS-1 (task)
   As the owner, I want `run.ps1` as a wrapper over `deploy-lib.ps1 Publish-Unreal` with a generated `run.bat`, so
-  that Redeploy packages DebugGame and Shipping into `R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release}` that launch.
+  that Redeploy packages Shipping into `<Release folder>\MindPuck.Unreal` that launches (Debug isn't deployed).
 #### F2.2 Marked frozen for MindPuck.Web — MIN-T11 — MS-1
 - **S2.2.1 Unreal freeze notice** — MIN-T12 — MS-1 (task)
   As a future agent, I want the README (docs/overview.md) and AGENTS.md to say the port is frozen at `67e8725`, and
