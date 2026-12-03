@@ -39,6 +39,6 @@ _Nothing recorded yet._
 | MIN-T16 | 2026-11-30 | feature | closed | Core rules, runtime table and gaze plugin, magnetic, steer and repulsor with steer anchoring | built: fb75787, 0b26917, eacb8f7, 83853a4 |
 | MIN-T17 | 2026-12-01 | feature | open | Membrane of MIN-T9: the run-menu install (MIN-T10) and the freeze notice (MIN-T11) meet in one claim, the installed Shipping package is the port frozen at web 67e8725; prove it with one launch | — |
 | MIN-T18 | 2026-12-02 | feature | closed | Run .\run.ps1 -Redeploy for MindPuck.Unreal (DebugGame + Shipping via the new tools\package.ps1/deploy-lib wiring), verify both packages land under R:\MindAttic\Apps\MindPuck.Unreal\{Debug,Release} with an exe, and launch each to confirm it starts | — |
-| MIN-T19 | 2026-12-03 | chore | open | Commit regenerated USER_STORIES; Config/DefaultEngine.ini left uncommitted: the editor added an AndroidFileServer section carrying a SecurityToken (MAT-T541) | — |
+| MIN-T19 | 2026-12-03 | chore | closed | Commit regenerated USER_STORIES; Config/DefaultEngine.ini left uncommitted: the editor added an AndroidFileServer section carrying a SecurityToken (MAT-T541) | bc2abe2 |
 | MIN-T20 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| MIN-T21 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| MIN-T21 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
