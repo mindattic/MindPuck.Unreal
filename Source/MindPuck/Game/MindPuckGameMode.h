@@ -4,6 +4,7 @@
 #include "Core/MindPuckCore.h"
 #include "GameFramework/GameModeBase.h"
 #include "GazeTypes.h"
+#include "MindPuckSound.h"
 #include "MindPuckGameMode.generated.h"
 
 class AMindPuckTable;
@@ -65,6 +66,8 @@ public:
 	bool GetGazeOnTable(FVector2D& OutTable) const;
 	/** The route the bot is following, or null when the bot is not playing. */
 	const std::vector<MindPuck::FVec>* GetBotPath() const;
+	/** The game is playing itself for filming, started with -tour. */
+	bool IsTouring() const { return bTour; }
 	AMindPuckTable* GetTable() const { return Table; }
 	UGazeCalibrator* GetCalibrator() const { return Calibrator; }
 
@@ -103,6 +106,14 @@ public:
 	/** A gaze sample older than this counts as no gaze. */
 	UPROPERTY(EditAnywhere, Category = "MindPuck")
 	double GazeMaxAgeSeconds = 0.4;
+
+	/** The tour goes back to the first level after this many levels: about three minutes. */
+	UPROPERTY(EditAnywhere, Category = "MindPuck|Tour")
+	int32 TourLevelsPerLoop = 18;
+
+	/** A hit slower than this, in table units per second, makes no sound. */
+	UPROPERTY(EditAnywhere, Category = "MindPuck|Sound")
+	double BumpSoundMinSpeed = 0.8;
 
 private:
 	void LoadLevel();
@@ -168,6 +179,13 @@ private:
 	bool bSteerHinted = false;
 	/** Whether the offset was measured from the mouse. It is dropped when the gaze changes hands. */
 	bool bSteerOffsetFromMouse = false;
+
+	/** The tour: the bot plays, the mode steps on with every level, and nothing is saved. */
+	bool bTour = false;
+	int32 TourLevelsDone = 0;
+	/** Seconds since the last bump sound, so a puck rattling along a rail does not buzz. */
+	double SinceBump = 0.0;
+	void Sound(EMindPuckSound Which, float Gain = 1.f);
 
 	FString FlashText;
 	double FlashRemaining = 0.0;

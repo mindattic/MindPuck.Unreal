@@ -47,6 +47,29 @@ namespace
 			: TEXT("Repulsor: the puck is pushed away from where you look.");
 	}
 
+	/** A switch given with one dash or two (-tour or --tour). FParse::Param turns down the second spelling. */
+	bool HasSwitch(const TCHAR* Name)
+	{
+		TArray<FString> Tokens;
+		FString(FCommandLine::Get()).ParseIntoArrayWS(Tokens);
+		for (FString Token : Tokens)
+		{
+			if (!Token.StartsWith(TEXT("-")))
+			{
+				continue;
+			}
+			while (Token.StartsWith(TEXT("-")))
+			{
+				Token.RightChopInline(1);
+			}
+			if (Token.Equals(Name, ESearchCase::IgnoreCase))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	const double GameRailWidth = 0.4; // table units, the same as the table actor's rails
 
 	// One line per level, with enough digits to compare against the web core's output for the
@@ -93,9 +116,12 @@ void AMindPuckGameMode::StartPlay()
 		LevelIndex = FMath::Max(0, LevelArg - 1);
 	}
 
+	// -tour (or --tour): the game plays itself for filming, starting from the first mode, and saves nothing.
+	bTour = HasSwitch(TEXT("tour"));
+
 	// The gaze mode: the saved choice, or -Mode=attract|steer|repel for this run.
 	FString SavedMode;
-	if (GConfig && GConfig->GetString(TEXT("MindPuck"), TEXT("Mode"), SavedMode, GGameUserSettingsIni))
+	if (!bTour && GConfig && GConfig->GetString(TEXT("MindPuck"), TEXT("Mode"), SavedMode, GGameUserSettingsIni))
 	{
 		ParseMode(SavedMode, GazeMode);
 	}
@@ -137,7 +163,7 @@ void AMindPuckGameMode::StartPlay()
 		}
 	}
 	LoadLevel();
-	if (FParse::Param(FCommandLine::Get(), TEXT("Bot")))
+	if (bTour || FParse::Param(FCommandLine::Get(), TEXT("Bot")))
 	{
 		ToggleBot();
 	}
@@ -254,6 +280,7 @@ void AMindPuckGameMode::NextLevel()
 
 void AMindPuckGameMode::ToggleBot()
 {
+	Sound(EMindPuckSound::Toggle);
 	if (Bot)
 	{
 		Bot.Reset();
@@ -268,7 +295,8 @@ void AMindPuckGameMode::ToggleBot()
 void AMindPuckGameMode::ToggleMode()
 {
 	GazeMode = MindPuck::GazeModes[GetModeNumber() % MindPuck::GazeModeCount];
-	if (GConfig)
+	Sound(EMindPuckSound::Mode);
+	if (GConfig && !bTour)
 	{
 		GConfig->SetString(TEXT("MindPuck"), TEXT("Mode"), ModeKey(GazeMode), GGameUserSettingsIni);
 		GConfig->Flush(false, GGameUserSettingsIni);
@@ -326,6 +354,12 @@ void AMindPuckGameMode::ApplyMode()
 void AMindPuckGameMode::ToggleMouse()
 {
 	bMouseStandIn = !bMouseStandIn;
+	Sound(EMindPuckSound::Toggle);
+}
+
+void AMindPuckGameMode::Sound(EMindPuckSound Which, float Gain)
+{
+	MindPuckSound::Play(this, Which, Gain);
 }
 
 void AMindPuckGameMode::Calibrate()
@@ -341,17 +375,24 @@ void AMindPuckGameMode::Calibrate()
 	}
 	if (!TrackerPresent())
 	{
+		Sound(EMindPuckSound::Warning);
 		Flash(TEXT("No tracker is connected yet. Open http://localhost:8787/tracker/"));
 		return;
 	}
 	if (bMouseStandIn)
 	{
+		Sound(EMindPuckSound::Warning);
 		Flash(TEXT("Calibration is for eye tracking. Press M to leave the mouse stand-in first."));
 		return;
 	}
 	if (!Calibrator->Start(Tracker))
 	{
+		Sound(EMindPuckSound::Warning);
 		Flash(FString::Printf(TEXT("Calibration could not start: %s."), *Calibrator->GetResult().Reason));
+	}
+	else
+	{
+		Sound(EMindPuckSound::Toggle);
 	}
 }
 
@@ -361,10 +402,12 @@ void AMindPuckGameMode::HandleCalibrationFinished(const FGazeCalibrationResult& 
 		Result.bOk ? TEXT("true") : TEXT("false"), Result.Targets, Result.Samples, Result.FitError, Result.CrossError, *Result.Reason);
 	if (Result.bOk)
 	{
+		Sound(EMindPuckSound::Calibrated);
 		Flash(FString::Printf(TEXT("Calibrated: about %d%% of the screen off, typically."), FMath::RoundToInt32(Result.CrossError * 100.0)));
 	}
 	else if (Result.Reason != TEXT("cancelled"))
 	{
+		Sound(EMindPuckSound::CalibrationFailed);
 		Flash(FString::Printf(TEXT("Calibration failed: %s."), *Result.Reason));
 	}
 	Restart();
@@ -486,6 +529,20 @@ void AMindPuckGameMode::HandleKeys(APlayerController* Player)
 	{
 		return;
 	}
+	if (bTour && Player->WasInputKeyJustPressed(EKeys::Escape) && !bQuitRequested)
+	{
+		bQuitRequested = true;
+		UE_LOG(LogMindPuck, Log, TEXT("Esc pressed: leaving the tour."));
+		FPlatformMisc::RequestExit(false);
+		return;
+	}
+	if (Player->WasInputKeyJustPressed(EKeys::V))
+	{
+		const bool bMute = !MindPuckSound::IsMuted();
+		MindPuckSound::SetMuted(bMute, !bTour);
+		Sound(EMindPuckSound::Toggle);
+		Flash(bMute ? TEXT("Sound off (V turns it back on).") : TEXT("Sound on."));
+	}
 	if (Player->WasInputKeyJustPressed(EKeys::C))
 	{
 		Calibrate();
@@ -501,14 +558,18 @@ void AMindPuckGameMode::HandleKeys(APlayerController* Player)
 	}
 	if (Player->WasInputKeyJustPressed(EKeys::R))
 	{
+		Sound(EMindPuckSound::Restart);
 		Restart();
 	}
 	if (Player->WasInputKeyJustPressed(EKeys::N))
 	{
+		Sound(EMindPuckSound::NextLevel);
 		NextLevel();
 	}
 	if (Player->WasInputKeyJustPressed(EKeys::B))
 	{
+		// During the tour, B hands the puck to the player.
+		bTour = false;
 		ToggleBot();
 	}
 	if (Player->WasInputKeyJustPressed(EKeys::M))
@@ -627,6 +688,19 @@ void AMindPuckGameMode::Tick(float DeltaSeconds)
 			GoalRemaining -= Elapsed;
 			if (GoalRemaining <= 0.0)
 			{
+				if (bTour)
+				{
+					// The tour shows every mode in turn, and starts over from the first level after a while.
+					TourLevelsDone++;
+					if (TourLevelsDone % FMath::Max(TourLevelsPerLoop, 1) == 0)
+					{
+						UE_LOG(LogMindPuck, Log, TEXT("Tour: %d levels shown, starting the loop again."), TourLevelsDone);
+						LevelIndex = -1;
+					}
+					GazeMode = MindPuck::GazeModes[GetModeNumber() % MindPuck::GazeModeCount];
+					Sound(EMindPuckSound::Mode);
+					Flash(ModeHelp(GazeMode));
+				}
 				NextLevel();
 			}
 		}
@@ -634,6 +708,10 @@ void AMindPuckGameMode::Tick(float DeltaSeconds)
 		{
 			// The start of an attempt: the puck stays put and the clock does not run.
 			HoldRemaining -= Elapsed;
+			if (HoldRemaining <= 0.0)
+			{
+				Sound(EMindPuckSound::Go);
+			}
 		}
 		else
 		{
@@ -649,8 +727,16 @@ void AMindPuckGameMode::Tick(float DeltaSeconds)
 				Sim->Advance(Elapsed, bGazeValid ? &GazeTable : nullptr);
 			}
 
+			SinceBump += Elapsed;
+			if (Sim->Impact > BumpSoundMinSpeed && SinceBump > 0.06)
+			{
+				SinceBump = 0.0;
+				Sound(EMindPuckSound::Bump, static_cast<float>(FMath::Clamp(Sim->Impact / 8.0, 0.15, 1.0)));
+			}
+
 			if (Sim->bWon)
 			{
+				Sound(EMindPuckSound::Goal);
 				UE_LOG(LogMindPuck, Log, TEXT("Level %d won by %s in %s mode in %.1f s (par %.1f s)."),
 					LevelIndex + 1, Bot ? TEXT("the solver bot") : TEXT("the player"), ModeKey(GazeMode), Sim->Time, GetPar());
 				GoalRemaining = GoalSeconds;
@@ -689,7 +775,8 @@ bool AMindPuckGameMode::GetGazeOnTable(FVector2D& OutTable) const
 
 const std::vector<MindPuck::FVec>* AMindPuckGameMode::GetBotPath() const
 {
-	return Bot ? &Bot->Path : nullptr;
+	// The route is a diagnostic: the tour leaves it off the picture.
+	return Bot && !bTour ? &Bot->Path : nullptr;
 }
 
 FString AMindPuckGameMode::GetStatusText(bool& bOutWarning) const

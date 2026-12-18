@@ -164,7 +164,8 @@ void AMindPuckHUD::DrawHUD()
 	DrawLabel(FString::Printf(TEXT("Time %.1f s"), Game->GetTime()), bBeat ? HudGoal : HudText, Pad, Pad + 44.0 * Scale, Medium, 1.5 * Scale);
 	DrawLabel(FString::Printf(TEXT("Par %.1f s"), Game->GetPar()), HudDim, Pad, Pad + 74.0 * Scale, Medium, 1.5 * Scale);
 
-	// Top right: the run's seed, so a run can be started again with -Seed=.
+	// Top right: the run's seed, so a run can be started again with -Seed=. Not in the tour, which is filmed.
+	if (!Game->IsTouring())
 	{
 		const FString SeedText = FString::Printf(TEXT("seed %u"), Game->GetSeed());
 		float TextW = 0.f;
@@ -176,7 +177,8 @@ void AMindPuckHUD::DrawHUD()
 	// Bottom: where the gaze comes from, then the keys.
 	bool bWarning = false;
 	const FString Status = Game->GetStatusText(bWarning);
-	const FString Keys = TEXT("R restart    N skip    B bot demo    C calibrate    M mouse stand-in");
+	const FString Keys = Game->IsTouring() ? TEXT("Tour    B take over    Esc quits")
+		: TEXT("R restart    N skip    B bot demo    C calibrate    M mouse stand-in    V sound");
 	{
 		// A dark plate behind the two lines, because they sit over the table. They are at the top
 		// centre, so that the bottom centre belongs to the mode label alone.

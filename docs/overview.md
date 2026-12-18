@@ -59,6 +59,7 @@ ported.
 | `-Seed=12345` | Play this run. Without it the seed is random; it is shown top right. |
 | `-Level=6` | Start at this level (the first is 1). |
 | `-Bot` | Start with the solver bot playing. |
+| `-tour` or `--tour` | The tour, for filming: the solver plays every mode in turn, one level each, and starts over from level 1 after 18 levels (about three minutes). No route, no seed, nothing saved. B takes over, Esc quits. `.\run.ps1 -RunTour` starts the deployed copy this way. |
 | `-Mode=attract`, `-Mode=steer` or `-Mode=repel` | Play this run in that mode, whatever was saved. |
 | `-GazeUrl=ws://host:8787/gaze` | The bridge to connect to. |
 | `-GazeRoom=name` | The bridge room. |
