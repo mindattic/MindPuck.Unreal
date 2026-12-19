@@ -1,12 +1,15 @@
 #include "MindPuckGameMode.h"
 
+#include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "GazeCalibrator.h"
 #include "GazeTrackerSubsystem.h"
+#include "HAL/IConsoleManager.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
 #include "MindPuck.h"
 #include "MindPuckHUD.h"
 #include "MindPuckPawn.h"
@@ -118,6 +121,19 @@ void AMindPuckGameMode::StartPlay()
 
 	// -tour (or --tour): the game plays itself for filming, starting from the first mode, and saves nothing.
 	bTour = HasSwitch(TEXT("tour"));
+	if (bTour)
+	{
+		// A recorder may take the focus: the tour keeps playing, and keeps its sound, in the background.
+		if (IConsoleVariable* Idle = IConsoleManager::Get().FindConsoleVariable(TEXT("t.IdleWhenNotForeground")))
+		{
+			Idle->Set(0, ECVF_SetByCode);
+		}
+		if (GEngine)
+		{
+			GEngine->bPauseOnLossOfFocus = false;
+		}
+		FApp::SetUnfocusedVolumeMultiplier(1.0f);
+	}
 
 	// The gaze mode: the saved choice, or -Mode=attract|steer|repel for this run.
 	FString SavedMode;
@@ -237,6 +253,7 @@ void AMindPuckGameMode::LoadLevel()
 	GoalRemaining = 0.0;
 	GoalDetail.Reset();
 	bGazeValid = false;
+	ResetStallWatch();
 }
 
 void AMindPuckGameMode::MakeBot()
@@ -270,12 +287,37 @@ void AMindPuckGameMode::Restart()
 		Table->SetGoalLit(false);
 		Table->SetPuck(Sim->Pos.X, Sim->Pos.Y);
 	}
+	ResetStallWatch();
 }
 
 void AMindPuckGameMode::NextLevel()
 {
 	LevelIndex++;
 	LoadLevel();
+}
+
+void AMindPuckGameMode::NextTourLevel()
+{
+	// The tour shows every mode in turn, and starts over from the first level after a while.
+	TourLevelsDone++;
+	if (TourLevelsDone % FMath::Max(TourLevelsPerLoop, 1) == 0)
+	{
+		UE_LOG(LogMindPuck, Log, TEXT("Tour: %d levels shown, starting the loop again."), TourLevelsDone);
+		LevelIndex = -1;
+	}
+	GazeMode = MindPuck::GazeModes[GetModeNumber() % MindPuck::GazeModeCount];
+	Sound(EMindPuckSound::Mode);
+	Flash(ModeHelp(GazeMode));
+	NextLevel();
+}
+
+void AMindPuckGameMode::ResetStallWatch()
+{
+	TourStalled = 0.0;
+	if (Sim)
+	{
+		TourStallAnchor = Sim->Pos;
+	}
 }
 
 void AMindPuckGameMode::ToggleBot()
@@ -690,18 +732,12 @@ void AMindPuckGameMode::Tick(float DeltaSeconds)
 			{
 				if (bTour)
 				{
-					// The tour shows every mode in turn, and starts over from the first level after a while.
-					TourLevelsDone++;
-					if (TourLevelsDone % FMath::Max(TourLevelsPerLoop, 1) == 0)
-					{
-						UE_LOG(LogMindPuck, Log, TEXT("Tour: %d levels shown, starting the loop again."), TourLevelsDone);
-						LevelIndex = -1;
-					}
-					GazeMode = MindPuck::GazeModes[GetModeNumber() % MindPuck::GazeModeCount];
-					Sound(EMindPuckSound::Mode);
-					Flash(ModeHelp(GazeMode));
+					NextTourLevel();
 				}
-				NextLevel();
+				else
+				{
+					NextLevel();
+				}
 			}
 		}
 		else if (HoldRemaining > 0.0)
@@ -755,6 +791,25 @@ void AMindPuckGameMode::Tick(float DeltaSeconds)
 				if (Table)
 				{
 					Table->SetGoalLit(true);
+				}
+			}
+			else if (bTour && Bot)
+			{
+				// The tour never sits still: a puck that stops moving, or a level that runs too long, hands over to the next level.
+				if (FMath::Sqrt(FMath::Square(Sim->Pos.X - TourStallAnchor.X) + FMath::Square(Sim->Pos.Y - TourStallAnchor.Y)) > TourStallMove)
+				{
+					TourStallAnchor = Sim->Pos;
+					TourStalled = 0.0;
+				}
+				else
+				{
+					TourStalled += Elapsed;
+				}
+				if (TourStalled >= TourStallSeconds || Sim->Time >= TourLevelMaxSeconds)
+				{
+					UE_LOG(LogMindPuck, Warning, TEXT("Tour: level %d in %s mode stalled (puck still for %.1f s, %.1f s played), moving on."),
+						LevelIndex + 1, ModeKey(GazeMode), TourStalled, Sim->Time);
+					NextTourLevel();
 				}
 			}
 		}

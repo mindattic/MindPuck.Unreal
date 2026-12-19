@@ -111,12 +111,26 @@ public:
 	UPROPERTY(EditAnywhere, Category = "MindPuck|Tour")
 	int32 TourLevelsPerLoop = 18;
 
+	/** The tour moves on to the next level and mode when the puck has stayed put this many seconds (the solver's own runs sit still under 5). */
+	UPROPERTY(EditAnywhere, Category = "MindPuck|Tour")
+	double TourStallSeconds = 8.0;
+
+	/** Table units the puck has to move to count as moving. */
+	UPROPERTY(EditAnywhere, Category = "MindPuck|Tour")
+	double TourStallMove = 0.25;
+
+	/** The tour also moves on when a level has run this long, the time limit the level generator proves each level within. */
+	UPROPERTY(EditAnywhere, Category = "MindPuck|Tour")
+	double TourLevelMaxSeconds = 75.0;
+
 	/** A hit slower than this, in table units per second, makes no sound. */
 	UPROPERTY(EditAnywhere, Category = "MindPuck|Sound")
 	double BumpSoundMinSpeed = 0.8;
 
 private:
 	void LoadLevel();
+	void NextTourLevel();
+	void ResetStallWatch();
 	void HandleKeys(APlayerController* Player);
 	bool TrackerPresent() const;
 	bool UsingMouse() const;
@@ -183,6 +197,9 @@ private:
 	/** The tour: the bot plays, the mode steps on with every level, and nothing is saved. */
 	bool bTour = false;
 	int32 TourLevelsDone = 0;
+	/** The stall watchdog: where the puck was when it last moved, and the seconds since. */
+	MindPuck::FVec TourStallAnchor;
+	double TourStalled = 0.0;
 	/** Seconds since the last bump sound, so a puck rattling along a rail does not buzz. */
 	double SinceBump = 0.0;
 	void Sound(EMindPuckSound Which, float Gain = 1.f);
