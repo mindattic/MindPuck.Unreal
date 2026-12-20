@@ -42,5 +42,10 @@ _Nothing recorded yet._
 | MIN-T19 | 2026-12-03 | chore | closed | Commit regenerated USER_STORIES; Config/DefaultEngine.ini left uncommitted: the editor added an AndroidFileServer section carrying a SecurityToken (MAT-T541) | bc2abe2 |
 | MIN-T20 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | MIN-T21 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
-| MIN-T22 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
-| MIN-T23 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| MIN-T22 | 2026-12-03 | fix | closed | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | e5db974 |
+| MIN-T23 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| MIN-T24 | 2026-12-18 | feature | closed | Tour mode and missing SFX: self-playing -tour showcase for filming, plus procedural SFX for audio gaps | f37bf8d |
+| MIN-T25 | 2026-12-18 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| MIN-T26 | 2026-12-18 | feature | open | Intake works as one: wire its features together and prove the epic's acceptance end to end | — |
+| MIN-T27 | 2026-12-19 | fix | closed | MindPuck.Unreal --tour stalls on level 6 in STEER mode: the solver stops moving the puck; the tour must keep progressing (part of MAT-T721) | b16ab33 |
+| MIN-T28 | 2026-12-19 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
