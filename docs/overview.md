@@ -1,5 +1,9 @@
 # MindPuck.Unreal
 
+**Frozen.** This port stays at the web core of [MindPuck.Web](../../MindPuck.Web) commit `67e8725` (steer
+anchoring). MindPuck.Web is the canonical game: rule changes land there first and are ported here only when
+the owner asks. No new features are built in this repo.
+
 MindPuck for Unreal Engine 5.8: move a puck into the goal with your eyes.
 
 A puck sits on an air-hockey table and your gaze moves it. There are three control schemes. F1
@@ -20,7 +24,7 @@ to be possible each way. The bot's time in the mode you are playing is the par.
 The gaze comes from a webcam through [MindAttic.Webcam](../../MindAttic.Webcam). With no
 tracker connected the mouse stands in, so the game is playable without a camera.
 
-This is the Unreal version of the web game in [MindPuck](../../MindPuck). The rules are the same code,
+This is the Unreal version of the web game in [MindPuck.Web](../../MindPuck.Web). The rules are the same code,
 ported.
 
 ## What you need
